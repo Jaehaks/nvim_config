@@ -40,6 +40,21 @@ local picker_config = {
 	}
 }
 
+local terminal_config = {
+	win = {
+		keys = {
+			term_normal = {
+				"<esc>",
+				function()
+					vim.cmd("stopinsert")
+				end,
+				mode = "t",
+				desc = "Single escape to normal mode",
+			},
+		},
+	},
+}
+
 return {
 	'folke/snacks.nvim',
 	ft = {'dashboard'},
@@ -58,6 +73,7 @@ return {
 		scroll       = {enabled = false},
 		statuscolumn = {enabled = false},
 		words        = {enabled = false},
+		terminal  	 = terminal_config,
 	},
 	keys = {
 		-- { '<leader>fb', function () Snacks.picker.buffers({
