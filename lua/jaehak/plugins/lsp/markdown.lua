@@ -38,6 +38,7 @@ return {
 		preview = {
 			hybrid_modes         = {'n'}, -- disable conceal specific region under cursor
 			linewise_hybrid_mode = true,  -- apply hybrid mode with line-wise not block-wise
+			max_buf_lines        = 100, -- render partial range above max_buf_lines file to reduce rendering time (default 1000)
 		},
 		html = {
 			container_elements = {

@@ -622,7 +622,11 @@ local root_dir_marksman = function (bufnr, cb)
 	cb(root)
 end
 vim.lsp.config('marksman', {
-	on_init = function ()
+	on_init = function (client)
+		-- disable semantic tokens : markview renders links and treesitter highlights markdown.
+		-- full-document tokens are re-requested on every change (~3ms per char, ~8ms per `o` on 900 lines)
+		client.server_capabilities.semanticTokensProvider = nil
+
 		-- TODO: 1) make header / file list to add link in projects
 		-- TODO: 2) implement obsidian's image (ClipboardPaste)
 
