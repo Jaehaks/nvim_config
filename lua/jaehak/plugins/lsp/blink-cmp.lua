@@ -117,7 +117,7 @@ return {
 				c         = {'lsp', 'buffer', 'datword', 'spell', 'path'},
 				matlab    = {'snippets', 'lsp', 'buffer', 'datword', 'spell', 'path'},
 				gitcommit = {'git', 'buffer', 'datword', 'spell'},
-				markdown  = {'snippets', 'buffer', 'path', 'git', 'emoji', 'datword', 'spell'},
+				markdown  = {'snippets', 'buffer', 'path', 'emoji', 'datword', 'spell'},
 				latex     = {'snippets', 'lsp', 'latex', 'buffer', 'datword', 'spell', 'path'},
 				tex       = {'snippets', 'lsp', 'latex', 'buffer', 'datword', 'spell', 'path'},
 				plaintex  = {'snippets', 'lsp', 'latex', 'buffer', 'datword', 'spell', 'path'},
