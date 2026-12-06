@@ -82,6 +82,7 @@ M.Filetypes = {
 		'markdown',
 		'html',
 		'json',
+		'jq',
 		'toml',
 		'diff',
 		'config',
