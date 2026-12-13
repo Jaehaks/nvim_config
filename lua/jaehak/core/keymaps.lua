@@ -104,13 +104,13 @@ vim.api.nvim_create_autocmd('FileType', {
 
 		if filetype == 'help' or filetype == 'checkhealth' then
 			-- it prevents that whole neovim termination when I quit a help file which is in full screen
-			vim.keymap.set('n', 'q', ':bd<CR>', {silent = true, buffer = event.buf, noremap = true})
+			vim.keymap.set('n', 'q', ':bd<CR>', {silent = true, buf = event.buf, noremap = true})
 
 			-- disable keymaps to not modifiable file
-			vim.keymap.set('n', '<CR>', '<CR>', {silent = true, buffer = event.buf, noremap = true})
-			vim.keymap.set('n', '<C-i>', '<Nop>', {silent = true, buffer = event.buf, noremap = true})
+			vim.keymap.set('n', '<CR>', '<CR>', {silent = true, buf = event.buf, noremap = true})
+			vim.keymap.set('n', '<C-i>', '<Nop>', {silent = true, buf = event.buf, noremap = true})
 		else
-			vim.keymap.set('n', 'q', ':q!<CR>', {silent = true, buffer = event.buf, noremap = true}) -- apply to the specific buffer only
+			vim.keymap.set('n', 'q', ':q!<CR>', {silent = true, buf = event.buf, noremap = true}) -- apply to the specific buffer only
 		end
 	end
 })
@@ -137,7 +137,7 @@ if not vim.g.has_win32 then
 		group = 'UserSettings_KEYMAP',
 		pattern = 'man',
 		callback = function ()
-			local man_opts = {noremap = true, silent = true, buffer = true}
+			local man_opts = {noremap = true, silent = true, buf = 0}
 			vim.keymap.set({'n','v'}, 'j', 'k', man_opts)
 			vim.keymap.set({'n','v'}, 'k', 'j', man_opts)
 			vim.keymap.set({'i'}, 'jk', '<Esc>', man_opts)      -- must be lowercase to esc

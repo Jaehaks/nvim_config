@@ -124,7 +124,7 @@ function M.open(file, pchan, cfg)
 
 	-- return to terminal buffer when buffer is removed
 	vim.api.nvim_create_autocmd('BufWipeout', {
-		buffer = bufnr,
+		buf = bufnr,
 		once = true,
 		callback = function()
 			M.bufnr = nil

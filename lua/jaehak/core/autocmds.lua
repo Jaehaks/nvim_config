@@ -222,14 +222,14 @@ vim.api.nvim_create_autocmd('CursorHold', {
 		-- because 'nested' field of create_autocmd() is false as default,
 		-- autocmds are not invoked in other autocmd callback function.
 		-- so you need to call events forcibly
-		vim.api.nvim_exec_autocmds('BufWritePre', {buffer = 0}) -- force execute BufWritePre event
+		vim.api.nvim_exec_autocmds('BufWritePre', {buf = 0}) -- force execute BufWritePre event
 		local ok, _ = pcall(function () vim.cmd('write') end)
 		if not ok then -- when write is protected, do not write anymore in this buffer
 			vim.notify('AutoCmd : Failed to write this file', vim.log.levels.WARN)
 			vim.b[event.buf].disable_aug_TrimWhiteSpace = true
 			return
 		end
-		vim.api.nvim_exec_autocmds('BufWritePost', {buffer = 0}) -- force execute BufWritePost event
+		vim.api.nvim_exec_autocmds('BufWritePost', {buf = 0}) -- force execute BufWritePost event
 	end
 })
 
@@ -238,7 +238,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = '*',
 	group = 'UserSettings_AUTOCMD',
 	callback = function ()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end
 })
 

@@ -33,7 +33,7 @@ local function set_claude_autocmd()
 	callback = function(ev)
 		local chan_id = vim.b[ev.buf].terminal_job_id -- get the terminal id
 		if not chan_id then return end
-		local opts = { buffer = ev.buf, silent = true, nowait = true }
+		local opts = { buf = ev.buf, silent = true, nowait = true }
 
 		-- When Alt entered, the sequence ESC (\27) is sent directly to the Claude CLI process
 		-- Without this, scroll keymap of claude doesn't work

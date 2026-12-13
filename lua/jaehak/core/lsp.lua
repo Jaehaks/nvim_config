@@ -245,7 +245,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
 
 		-- get workspace based on current file
 		local new_workspace = get_root_matlab(args.buf)
-		local new_workspace_uri = vim.uri_from_fname(new_workspace) -- make path to uri form
+		local new_workspace_uri = vim.uri.from_fname(new_workspace) -- make path to uri form
 
 		-- check workspace is changed
 		if not (cur_workspace_folders[1] and cur_workspace_folders[1].uri == new_workspace_uri) then

@@ -33,7 +33,7 @@ local function node_matches(lnum, col, patterns)
 		patterns = {patterns}
 	end
 
-	local captures = vim.treesitter.get_captures_at_pos(bufnr, lnum, col)
+	local captures = vim.treesitter.get_captures(bufnr, { lnum, col })
 	for _, data in ipairs(captures or {}) do
 		local node_name = data.capture
 		if vim.tbl_contains(patterns, node_name) then
@@ -341,6 +341,9 @@ end, {
 
 -- Assign the indent function to a global variable (g) so that it can be accessed from indentexpr.
 -- vim.opt_local.indentexpr = 'v:lua.python_indent_user(v:lnum)'
-vim.opt_local.indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
+local function ts_indentexpr()
+	return require('nvim-treesitter').indentexpr()
+end
+vim.opt_local.indentexpr = ts_indentexpr
 
 

@@ -5,4 +5,7 @@
 -- r : If <CR>, commentstring of previous line is added automatically
 -- l : auto wrapping but not in the middle of editing, when use use 'gq'
 vim.opt_local.formatoptions = 'jcroql'
-vim.opt_local.indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
+local function ts_indentexpr()
+	return require('nvim-treesitter').indentexpr()
+end
+vim.opt_local.indentexpr = ts_indentexpr

@@ -49,19 +49,19 @@ return {
 			pattern = {'tex', 'latex', 'plaintex'},
 			callback = function ()
 				vim.keymap.set('n', '<leader>ll', function () texflow.compile({ latex = { onSave = 'inherit' } })
-				end, { buffer = true, desc = '[TexFlow] compile tex file and open pdf', silent = true })
+				end, { buf = 0, desc = '[TexFlow] compile tex file and open pdf', silent = true })
 
 				vim.keymap.set('n', '<leader>lf', function () texflow.compile({ latex = { openAfter = false, onSave = nil, } })
-				end, { buffer = true, desc = '[TexFlow] compile tex file and open pdf', silent = true })
+				end, { buf = 0, desc = '[TexFlow] compile tex file and open pdf', silent = true })
 
 				vim.keymap.set('n', '<leader>lv', function () texflow.view() end
-				, { buffer = true, desc = '[TexFlow] view pdf file', silent = true })
+				, { buf = 0, desc = '[TexFlow] view pdf file', silent = true })
 
 				vim.keymap.set('n', '<leader>lc', function () texflow.cleanup_auxfiles() end
-				, { buffer = true, desc = '[TexFlow] cleanup aux files', silent = true })
+				, { buf = 0, desc = '[TexFlow] cleanup aux files', silent = true })
 
 				vim.keymap.set('n', '<leader>lk', ':lua require("texflow").compile({ latex = { openAfter = false, onSave = "inherit"}})'
-				, { buffer = true, desc = '[TexFlow] compile tex file and open pdf', silent = true })
+				, { buf = 0, desc = '[TexFlow] compile tex file and open pdf', silent = true })
 			end
 		})
 	end

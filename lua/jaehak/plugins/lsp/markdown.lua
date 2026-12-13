@@ -311,12 +311,12 @@ return {
 		-- key mapping wrapper for table
 		local function make_table_map(lhs, rhs_suffix, desc)
 			vim.keymap.set('n', lhs, "<Plug>(MarkdownPlusTable" .. rhs_suffix .. ")",
-			{buffer = true, silent = true, desc = '[Table] ' .. desc})
+			{buf = 0, silent = true, desc = '[Table] ' .. desc})
 		end
 		-- key mapping wrapper for footnote
 		local function make_footnote_map(lhs, rhs_suffix, desc)
 			vim.keymap.set("n", lhs, "<Plug>(MarkdownPlusFootnote" .. rhs_suffix .. ")",
-			{buffer = true, silent = true, desc = '[Footnote] ' .. desc})
+			{buf = 0, silent = true, desc = '[Footnote] ' .. desc})
 		end
 
 		-- key map setting
@@ -328,13 +328,13 @@ return {
 				-- ///////////// navigation ////////////////////
 				-- set table cell cursor movement key
 				vim.keymap.set('i', '<A-h>', make_nav_mapping(table_nav.move_left, '<Left>'),
-				{buffer = true, silent = true, desc = '[Table] Go to <Left> cell in insert mode'})
+				{buf = 0, silent = true, desc = '[Table] Go to <Left> cell in insert mode'})
 				vim.keymap.set('i', '<A-l>', make_nav_mapping(table_nav.move_right, '<Right>'),
-				{buffer = true, silent = true, desc = '[Table] Go to <Right> cell in insert mode'})
+				{buf = 0, silent = true, desc = '[Table] Go to <Right> cell in insert mode'})
 				vim.keymap.set('i', '<A-j>', make_nav_mapping(table_nav.move_up, '<Up>'),
-				{buffer = true, silent = true, desc = '[Table] Go to <Up> cell in insert mode'})
+				{buf = 0, silent = true, desc = '[Table] Go to <Up> cell in insert mode'})
 				vim.keymap.set('i', '<A-k>', make_nav_mapping(table_nav.move_down, '<Down>'),
-				{buffer = true, silent = true, desc = '[Table] Go to <Down> cell in insert mode'})
+				{buf = 0, silent = true, desc = '[Table] Go to <Down> cell in insert mode'})
 
 				-- ///////////// table ////////////////////
 				-- creation / formatting
@@ -364,7 +364,7 @@ return {
 				-- auto table formatting
 				vim.api.nvim_create_autocmd('InsertLeave', {
 					group = User_MarkPlus,
-					buffer = args.buf,
+					buf = args.buf,
 					callback = function()
 						local table_info = parser.get_table_at_cursor()
 						if table_info then
@@ -416,54 +416,54 @@ return {
 			pattern = {'markdown', 'text'},
 			callback = function ()
 
-				vim.keymap.set({'n'}, 'gf', md.follow_link, {buffer = true, noremap = true, desc = 'follow link(image,url,file)'})
-				vim.keymap.set('n', '<leader>ml', md.link_picker, {buffer = true, desc = 'show linklist'})
-				vim.keymap.set({'n', 'i', 'v'}, '<M-e>', function() md.file_picker('wiki') end, {buffer = true, desc = 'show linklist'})
-				vim.keymap.set({'n', 'v'}, 'P', function() md.clipboard_paste('markdown') end, {buffer = true, noremap = true, desc = 'Clipbaord paste'})
+				vim.keymap.set({'n'}, 'gf', md.follow_link, {buf = 0, noremap = true, desc = 'follow link(image,url,file)'})
+				vim.keymap.set('n', '<leader>ml', md.link_picker, {buf = 0, desc = 'show linklist'})
+				vim.keymap.set({'n', 'i', 'v'}, '<M-e>', function() md.file_picker('wiki') end, {buf = 0, desc = 'show linklist'})
+				vim.keymap.set({'n', 'v'}, 'P', function() md.clipboard_paste('markdown') end, {buf = 0, noremap = true, desc = 'Clipbaord paste'})
 
 				-- autolist <CR>
 				vim.keymap.set({'i'}, '<CR>', 	function()
 					md.autolist_cr(true)
-				end,  {buffer = true, noremap = true, desc = '<CR> with autolist mark'})
+				end,  {buf = 0, noremap = true, desc = '<CR> with autolist mark'})
 
 				-- without autolist <M-CR>
 				vim.keymap.set({'i'}, '<M-CR>', function()
 					md.autolist_cr(false)
-				end, {buffer = true, noremap = true, desc = '<CR> without autolist mark but add indent'})
+				end, {buf = 0, noremap = true, desc = '<CR> without autolist mark but add indent'})
 
 				-- autolist o
 				vim.keymap.set({'n'}, 'o', 	function()
 					md.autolist_o(true)
-				end,  {buffer = true, noremap = true, desc = '"o" with autolist mark'})
+				end,  {buf = 0, noremap = true, desc = '"o" with autolist mark'})
 
 				-- autolist tab
 				vim.keymap.set({'i'}, '<TAB>', 	function()
 					md.autolist_tab(false)
-				end,  {buffer = true, noremap = true, desc = '<TAB> with autolist mark'})
+				end,  {buf = 0, noremap = true, desc = '<TAB> with autolist mark'})
 
 				-- reverse autolist tab
 				vim.keymap.set({'i'}, '<S-TAB>', function()
 					md.autolist_tab(true)
-				end,  {buffer = true, noremap = true, desc = '<S-TAB> with autolist mark'})
+				end,  {buf = 0, noremap = true, desc = '<S-TAB> with autolist mark'})
 
 				-- recalculate list markers
 				vim.keymap.set({'n'}, '<leader>mr', function()
 					md.autolist_recalculate()
-				end,  {buffer = true, noremap = true, desc = 'recalculate list numbering'})
+				end,  {buf = 0, noremap = true, desc = 'recalculate list numbering'})
 
 				-- recalculate list markers
 				vim.keymap.set({'n', 'i'}, '<C-c>', function()
 					md.autolist_checkbox()
-				end,  {buffer = true, noremap = true, desc = 'surround checkbox'})
+				end,  {buf = 0, noremap = true, desc = 'surround checkbox'})
 
-				vim.keymap.set('v', '<leader>mb', function () md.addstrong('**') end, {buffer = true, desc = 'Enclose with **(bold)'})
-				vim.keymap.set('v', '<leader>mh', function () md.addstrong('==') end, {buffer = true, desc = 'Enclose with ==(highlight)'})
-				vim.keymap.set('v', '<leader>ms', function () md.addstrong('~~') end, {buffer = true, desc = 'Enclose with ~~(strikethrough)'})
-				vim.keymap.set('v', '<leader>mu', function () md.addstrong('<u>') end, {buffer = true, desc = 'Enclose with <u>(underline)'})
-				vim.keymap.set('v', '<leader>mm', function () md.addstrong('<mark>') end, {buffer = true, desc = 'Enclose with <mark>(mark highlight)'})
-				vim.keymap.set('v', '<leader>m=', function () md.addstrong('<sup>') end, {buffer = true, desc = 'Enclose with <sup>(sup highlight)'})
-				vim.keymap.set('v', '<leader>m-', function () md.addstrong('<sub>') end, {buffer = true, desc = 'Enclose with <sub>(sub highlight)'})
-				vim.keymap.set('n', '<leader>mi', function () md.preview_image() end, {buffer = true, desc = 'Show preview image of link under cursor'})
+				vim.keymap.set('v', '<leader>mb', function () md.addstrong('**') end, {buf = 0, desc = 'Enclose with **(bold)'})
+				vim.keymap.set('v', '<leader>mh', function () md.addstrong('==') end, {buf = 0, desc = 'Enclose with ==(highlight)'})
+				vim.keymap.set('v', '<leader>ms', function () md.addstrong('~~') end, {buf = 0, desc = 'Enclose with ~~(strikethrough)'})
+				vim.keymap.set('v', '<leader>mu', function () md.addstrong('<u>') end, {buf = 0, desc = 'Enclose with <u>(underline)'})
+				vim.keymap.set('v', '<leader>mm', function () md.addstrong('<mark>') end, {buf = 0, desc = 'Enclose with <mark>(mark highlight)'})
+				vim.keymap.set('v', '<leader>m=', function () md.addstrong('<sup>') end, {buf = 0, desc = 'Enclose with <sup>(sup highlight)'})
+				vim.keymap.set('v', '<leader>m-', function () md.addstrong('<sub>') end, {buf = 0, desc = 'Enclose with <sub>(sub highlight)'})
+				vim.keymap.set('n', '<leader>mi', function () md.preview_image() end, {buf = 0, desc = 'Show preview image of link under cursor'})
 				-- Don't remap to <C-m>, it synchronize with <CR>
 			end
 		})
