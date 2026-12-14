@@ -75,5 +75,5 @@
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
   "yankbank-nvim": { "branch": "main", "commit": "634cde1c2cd0b278cbff995d97ddb112f00c7fbd" },
   "yazi.nvim": { "branch": "main", "commit": "ea1b96a96b7eb8098c1ae264bf024e26e42464c3" },
-  "zdiff.nvim": { "branch": "main", "commit": "219c544b79c942a81d5f03a4270c4ba11fbf0112" }
+  "zdiff.nvim": { "branch": "main", "commit": "2fed32c25c99be11b743f5c984f482e974d8ecf8" }
 }

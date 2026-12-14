@@ -34,31 +34,9 @@ return {
 	keys = {
 		{ "<leader>zd", function () require('zdiff').open() end, desc = "Zdiff (vs HEAD)" },
 	},
-	opts = {
-		default_expanded = false, -- Whether files are expanded by default
-		default_branch = "main",  -- Default branch for toggle_mode (m key)
-		keymaps = {               -- Keymap bindings (defaults)
-			goto_file = "<CR>",   -- open file
-			toggle = "<Tab>",     -- toggle fold
-			close = "q",
-			refresh = "R",
-			toggle_mode = "m",    -- toggle mode (vs HEAD) to (vs main)
-			help = "?",
-			yank_ref = "gy",
-		},
-		icons = {                 -- Icons for UI elements
-			collapsed = ">",
-			expanded = "v",
-			added = "+",          -- hunk added
-			deleted = "-",        -- hunk deleted
-			modified = "M",       -- file title
-		},
-		syntax = {
-			mode = "projection",  -- context strategy
-			max_lines = 10000,    -- Skip projection when either old/new source exceeds this many lines. 0 means unlimited
-		},
-	},
-	config = function (_, opts)
+	-- zdiff doesn't use setup() anymore (setup()/opts are ignored with warning).
+	-- keymaps must be set in FileType autocmd of 'zdiff' buffer
+	config = function ()
 		-- change highlights
 		local highlights = {
 			DiffAdd    = { bg = "#2a4d4d"},
@@ -68,7 +46,24 @@ return {
 			vim.api.nvim_set_hl(0, group, settings)
 		end
 
-		require('zdiff').setup(opts)
+		vim.api.nvim_create_autocmd('FileType', {
+			group = vim.api.nvim_create_augroup('User_Zdiff', { clear = true }),
+			pattern = 'zdiff',
+			callback = function (args)
+				local opts = { buf = args.buf, silent = true }
+				vim.keymap.set('n', '<CR>', '<Cmd>ZdiffOpen<CR>', opts)     -- open file
+				vim.keymap.set('n', '<Tab>', '<Cmd>ZdiffToggle<CR>', opts)  -- toggle fold
+				vim.keymap.set('n', 'R', '<Cmd>ZdiffRefresh<CR>', opts)     -- refresh
+				vim.keymap.set('n', 'q', '<Cmd>bdelete<CR>', opts)          -- close
+				vim.keymap.set('n', 'm', function ()                        -- toggle mode (vs HEAD) to (vs main)
+					if vim.b.zdiff.base == '' then
+						vim.cmd('Zdiff main')
+					else
+						vim.cmd('Zdiff')
+					end
+				end, opts)
+			end,
+		})
 	end
 }
 }
