@@ -6,7 +6,6 @@ return {
 		{'<leader>cc', '<Cmd>ColorizerToggle<CR>', mode = 'n', desc = 'Show color code toggle'}
 	},
 	opts = {
-		filetypes = {}, -- disable colorizing as default
 		user_commands = {'ColorizerToggle'}, -- only enable this command
 		user_default_options = {
 			names = false, -- disable colorizing for name
@@ -29,8 +28,13 @@ return {
 				['"w"'] = "#FFFFFF",
 			}
 		}
-
 	},
+	config = function (_, opts)
+		require('colorizer').setup(opts)
+
+		-- disable colorizing as default : remove auto-attach autocmds (filetypes = {} causes error in nvim 0.13)
+		vim.api.nvim_clear_autocmds({ group = 'ColorizerSetup', event = { 'FileType', 'BufWinEnter' } })
+	end
 },
 {
 	-- graphical color picker
