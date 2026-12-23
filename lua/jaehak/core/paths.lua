@@ -23,13 +23,15 @@ M.nvim = {
 }
 
 local check_matlab_dir = function ()
+	local path_userprofile = vim.fs.normalize(vim.env.USERPROFILE or '')
 	local candidate = {
 		'C:/Program Files/MATLAB/R2024b/bin',
 		'C:/Program Files/MATLAB/R2024a/bin',
+		path_userprofile .. '/installed/MATLAB/R2026a/bin',
 	}
 
 	for _, value in pairs(candidate) do
-		if vim.fs.dir(value) then
+		if vim.fn.isdirectory(value) == 1 then
 			return value
 		end
 	end
