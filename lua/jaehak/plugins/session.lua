@@ -18,7 +18,7 @@ return {
 				'dap-repl',
 			},
 			ignored_dir = {
-				'doc\\'
+				'doc/'
 			}
 		}
 	}

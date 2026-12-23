@@ -7,25 +7,25 @@ local cache_dir  = vim.fn.stdpath('cache')
 local home_dir   = vim.fn.expand('$HOME')
 
 M.nvim = {
-	config             = config_dir .. "\\lua\\jaehak\\plugins",
-	data               = data_dir .. "\\lazy",
-	python             = home_dir .. '\\.config\\.Nvim_venv\\Scripts\\python',		-- use python support
-	luarocks           = home_dir .. '\\scoop\\apps\\luarocks\\current\\rocks\\share\\lua\\5.4',
-	treesitter_queries = config_dir .. "\\queries\\nvim-treesitter",
-	wordlist_korean    = config_dir .. '\\queries\\dictionary\\wordslist_korean.txt',
-	rainbow_queries    = config_dir .. '\\queries\\rainbow-delimiters.nvim',
-	fugit2    		   = config_dir .. '\\queries\\fugit2',
-	mason              = data_dir .. '\\mason\\bin',
-	debugpy_python     = data_dir .. '\\mason\\packages\\debugpy\\venv\\Scripts\\pythonw.exe',
-	lsp                = config_dir .. '\\lsp',
-	undo               = data_dir .. '\\undo',
-	ext_editor         = config_dir .. '\\lua\\jaehak\\core\\ext_editor.lua',
+	config             = config_dir .. "/lua/jaehak/plugins",
+	data               = data_dir .. "/lazy",
+	python             = home_dir .. '/.config/.Nvim_venv/Scripts/python',		-- use python support
+	luarocks           = home_dir .. '/scoop/apps/luarocks/current/rocks/share/lua/5.4',
+	treesitter_queries = config_dir .. "/queries/nvim-treesitter",
+	wordlist_korean    = config_dir .. '/queries/dictionary/wordslist_korean.txt',
+	rainbow_queries    = config_dir .. '/queries/rainbow-delimiters.nvim',
+	fugit2    		   = config_dir .. '/queries/fugit2',
+	mason              = data_dir .. '/mason/bin',
+	debugpy_python     = data_dir .. '/mason/packages/debugpy/venv/Scripts/pythonw.exe',
+	lsp                = config_dir .. '/lsp',
+	undo               = data_dir .. '/undo',
+	ext_editor         = config_dir .. '/lua/jaehak/core/ext_editor.lua',
 }
 
 local check_matlab_dir = function ()
 	local candidate = {
-		'C:\\Program Files\\MATLAB\\R2024b\\bin',
-		'C:\\Program Files\\MATLAB\\R2024a\\bin',
+		'C:/Program Files/MATLAB/R2024b/bin',
+		'C:/Program Files/MATLAB/R2024a/bin',
 	}
 
 	for _, value in pairs(candidate) do
@@ -39,33 +39,33 @@ local check_matlab_dir = function ()
 end
 
 M.shell = {
-	aliase = home_dir .. '\\.config\\Dotfiles\\clink\\usercmds\\aliase.cmd',
+	aliase = home_dir .. '/.config/Dotfiles/clink/usercmds/aliase.cmd',
 }
 
 M.lsp = {
 	ruff = {
-		config_path   = config_dir .. '\\queries\\ruff\\ruff.toml',
-		cache_path    = cache_dir .. '\\.ruff_cache',
-		log_path      = data_dir .. '\\ruff.log',
+		config_path   = config_dir .. '/queries/ruff/ruff.toml',
+		cache_path    = cache_dir .. '/.ruff_cache',
+		log_path      = data_dir .. '/ruff.log',
 	},
 	matlab = check_matlab_dir()
 }
 
 M.project = {
-	matlab = 'D:\\MATLAB_Project',
+	matlab = 'D:/MATLAB_Project',
 }
 
 M.session = {
-	saved = data_dir .. '\\sessions\\session_saved.txt'
+	saved = data_dir .. '/sessions/session_saved.txt'
 }
 
 M.last_session = {
-	saved = data_dir .. '\\last-sessions\\last-session_saved.txt'
+	saved = data_dir .. '/last-sessions/last-session_saved.txt'
 }
 
 M.obsidian = {
-	personal = home_dir .. '\\Obsidian_Nvim\\Personal',
-	project = home_dir .. '\\Obsidian_Nvim\\Project',
+	personal = home_dir .. '/Obsidian_Nvim/Personal',
+	project = home_dir .. '/Obsidian_Nvim/Project',
 }
 
 M.Filetypes = {

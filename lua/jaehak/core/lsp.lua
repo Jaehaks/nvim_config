@@ -121,7 +121,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- but root_dir must be set by independent lsp server
 vim.lsp.config('*', {
 	root_dir = function (bufnr, cb)
-		local root = vim.fs.root(bufnr, {'.git'}) or vim.fn.expand('%:p:h')
+		local bufname = vim.api.nvim_buf_get_name(bufnr)
+		local root = vim.fs.root(bufnr, {'.git'}) or vim.fs.dirname(bufname)
 		-- root directory must be transferred to callback function to recognize
 		cb(root)
 	end,
@@ -136,11 +137,12 @@ vim.lsp.config('*', {
 -- ####### lus-ls config
 -- #############################################################
 local root_dir_lua = function (bufnr, cb)
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'luarc.json',
 		'.luarc.json',
 		'.git'
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 vim.lsp.config('lua_ls', {
@@ -351,7 +353,7 @@ local root_dir_python = function (bufnr, cb)
 		'pyrefly.toml',
 		'ty.toml',
 		'.git'
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 vim.lsp.config('ruff', {
@@ -533,13 +535,14 @@ vim.lsp.config('ty', {
 -- OnSave feature is good, but I want to turn on/off like vimtex
 -- sioyek main branch cannot recognize toggle_synctex at startup
 local root_dir_texlab = function (bufnr, cb)
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'.latexmkrc',
 		'latexmkrc',
 		'.texlabroot',
 		'texlabroot',
 		'Tectonic.toml',
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 
@@ -615,10 +618,11 @@ vim.lsp.config('json_lsp', {
 -- 					it doesn't support go to definition
 local root_dir_marksman = function (bufnr, cb)
 	if vim.b[bufnr].ext_editor then return end -- for temporary external editor from other tools
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'.marksman.toml',
 		'.git'
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 vim.lsp.config('marksman', {
@@ -651,6 +655,7 @@ vim.lsp.config('marksman', {
 -- ####### clangd config
 -- #############################################################
 local root_dir_clangd = function (bufnr, cb)
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'.clangd',
 		'.clang-tidy',
@@ -659,7 +664,7 @@ local root_dir_clangd = function (bufnr, cb)
 		'.compile_flags.txt',
 		'.configure.ac',
 		'.git'
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 ---@class ClangdInitializeResult: lsp.InitializeResult
@@ -701,12 +706,13 @@ vim.lsp.config('clangd', {
 -- ####### neocmakelsp config
 -- #############################################################
 local root_dir_cmake = function (bufnr, cb)
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'.neocmake.toml',
 		'build',
 		'cmake',
 		'.git',
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 
@@ -728,10 +734,11 @@ vim.lsp.config('neocmake', {
 -- FIXME: installing makefile-lsp manually to mason directory prevent to execute :Mason command
 -- FIXME: use other lsp or save other file and set the absolute path in lsp config
 local root_dir_makefile = function (bufnr, cb)
+	local bufname = vim.api.nvim_buf_get_name(bufnr)
 	local root = vim.fs.root(bufnr, {
 		'makefile',
 		'Makefile',
-	}) or vim.fn.expand('%:p:h')
+	}) or vim.fs.dirname(bufname)
 	cb(root)
 end
 
