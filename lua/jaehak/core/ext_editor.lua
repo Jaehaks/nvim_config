@@ -27,6 +27,11 @@ if not ok or chan == 0 then
 	os.exit(1)
 end
 
+-- TEST: print some data to debugging, use 'do return end' to cut process execution at the middle of this code
+-- vim.rpcnotify(chan, 'nvim_exec_lua', 'vim.print(...)', { tostring(line), tostring(temp_file)})
+-- vim.rpcnotify(chan, 'nvim_exec_lua', 'vim.print(...)', { tostring(file)})
+-- do return end
+
 -- pchan means channel number between parent and child neovim visible from the parents's side
 -- pchan is needed to send command from parent to child
 local pchan = vim.rpcrequest(chan, 'nvim_get_api_info')[1]
