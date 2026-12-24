@@ -9,7 +9,7 @@
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "blink.compat": { "branch": "main", "commit": "1454f14a8d855a578ceeba77c62538fa1459a67c" },
   "bufman.nvim": { "branch": "main", "commit": "6155ff584fc060e1d84a047d8725dfe7939b824c" },
-  "claudecode.nvim": { "branch": "main", "commit": "591e2c8577680a40db803d9148cfa1384d0dc40e" },
+  "claudecode.nvim": { "branch": "main", "commit": "d9ab81b9e21e15f26c6f31bb6b9dae37757a0efe" },
   "comfy-line-numbers.nvim": { "branch": "main", "commit": "de6bf5d4eb5913934fc2584e1a9192c00a910d7c" },
   "conform.nvim": { "branch": "master", "commit": "a4938f667f36de219b97becb363c6d2296150ef2" },
   "dashboard-nvim": { "branch": "master", "commit": "f787e3462c2ee2b6117b17c1aa4ddf66cb6f57fe" },
