@@ -161,6 +161,7 @@ return {
 			query = {
 				[''] = 'rainbow-delimiters',
 				latex = 'rainbow-delimiters-my', -- remove rainbow-blocks's error code to proper work
+				vim = 'rainbow-delimiters-none', -- new vim query doesn't be supported by this plugin. disable it temporarily
 				-- matlab query for delimiters is added. Confirmed it works
 				-- copy directory "nvim/queries/rainbow-delimiters.nvim/matlab"  to "nvim-data/lazy/rainbow-delimiters.nvim/queries"
 			},
