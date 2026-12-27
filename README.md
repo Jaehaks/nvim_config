@@ -548,3 +548,26 @@ To add a filetype :
 
 - line length : 120, quote style : single
 - lint rules : `E`, `W`, `F`, `I001`. `F821` and `E501` are ignored
+
+## Tips
+
+### `:TSUpdate` does nothing
+
+#### Cause
+
+`:TSUpdate` reads `nvim-data/site/parser-info/<language>.revision` of all installed parsers to find outdated ones.
+If this file is missing for even one parser, the whole update stops before it starts.
+The error is raised in an async task, so it isn't displayed.
+`build = ':TSUpdate'` of lazy.nvim fails for the same reason.
+
+#### Solution
+
+1. Reinstall the parsers which have no `.revision` file. `!` is required to force it, and it creates the file again.
+   Wait until `Installed n/n languages` is shown
+
+	```vim
+	:TSInstall! luadoc luap luau
+	:TSUpdate
+	```
+	`luadoc luap luau` is the case I met. This command lists the languages to reinstall
+`:TSInstall!` is needed only for this recovery. Use `:TSUpdate` for usual updates.
