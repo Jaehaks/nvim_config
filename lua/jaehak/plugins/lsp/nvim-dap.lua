@@ -41,7 +41,7 @@ end
 
 ---@type table<string, string> (dap type name, lsp name to attach to repl)
 local lsp_list = {
-	python = 'pyrefly',
+	python = 'ty', -- pyrefly is disabled, ty is responsible for completion
 }
 
 --- find lsp id which is connected to buffer used in debugging session
