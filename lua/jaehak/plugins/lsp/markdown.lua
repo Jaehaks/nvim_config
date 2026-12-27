@@ -415,6 +415,10 @@ return {
 			group = User_markdown,
 			pattern = {'markdown', 'text'},
 			callback = function ()
+				-- set keymaps only once per buffer. FileType is invoked again when the file which is edited externally is reloaded (:e, checktime),
+				-- and then <Tab>, <S-Tab>, <CR> of blink.cmp are overridden because blink.cmp doesn't set them again.
+				if vim.b.md_utility_mapped then return end
+				vim.b.md_utility_mapped = true
 
 				vim.keymap.set({'n'}, 'gf', md.follow_link, {buf = 0, noremap = true, desc = 'follow link(image,url,file)'})
 				vim.keymap.set('n', '<leader>ml', md.link_picker, {buf = 0, desc = 'show linklist'})
