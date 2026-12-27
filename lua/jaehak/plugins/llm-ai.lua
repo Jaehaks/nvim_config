@@ -91,13 +91,13 @@ return {
 		"ClaudeCodeCloseAllDiffs",
 	},
 	keys = {
-		{ "<M-/>", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude", mode = {'n', 't'} },
+		{ "<M-/>", "<cmd>ClaudeCodeFocus<cr>", desc = "Toggle Claude", mode = {'n', 't'} },
 		{ "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
 		{ "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
 		{ "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
-		{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
+		{ "<leader>as", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
 		{
-			"<leader>as",
+			"<leader>ab",
 			"<cmd>ClaudeCodeTreeAdd<cr>",
 			desc = "Add file from file picker",
 			mode = {'n', 'x'},
@@ -149,7 +149,7 @@ return {
 		end
 
 		--- keymap
-		vim.keymap.set('x', '<leader>as', claudevisualadd, { desc = 'Send selection to Claude' })
+		vim.keymap.set('x', '<leader>ab', claudevisualadd, { desc = 'Send selection to Claude' })
 
 		--- autocmd
 		set_claude_autocmd()
