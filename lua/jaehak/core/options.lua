@@ -75,6 +75,7 @@ else
 end
 vim.g.loaded_perl_provider = 0 -- disable perl provider warning
 vim.g.loaded_ruby_provider = 0 -- disable ruby provider warning
+vim.g.loaded_node_provider = 0 -- disable node.js provider. To use it, remove this line and run `npm install -g neovim`
 
 
 
