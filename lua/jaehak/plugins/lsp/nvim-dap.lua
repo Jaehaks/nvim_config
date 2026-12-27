@@ -331,6 +331,7 @@ return {
 	-- breakpoints
 	-- 		<CR> : jump to breakpoints
 	-- 		d : delete breakpoint
+	-- 		c : set hit condition to current breakpoint in breakpoint view (hit count), ex) 5, >= 3, % 2
 	-- watches
 	-- 		<CR> : expand/collapse
 	-- 		a : append an expression
