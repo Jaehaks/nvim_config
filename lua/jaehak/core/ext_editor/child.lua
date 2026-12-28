@@ -1,6 +1,6 @@
 -- For external editor
 -- Opens a temporary file as a floating window, waits until the buffer is closed, and then terminates.
--- command : nvim --clean -l remote-edit.lua <line> <file>
+-- command : nvim --clean -l child.lua <line> <file>
 
 
 -- temp file path from parent program (claude , ...)
@@ -40,7 +40,7 @@ local pchan = vim.rpcrequest(chan, 'nvim_get_api_info')[1]
 -- open temp file to parent neovim
 -- get the return value of open() = bufnr
 local bufnr = vim.rpcrequest(chan, 'nvim_exec_lua',
-	[[return require('jaehak.core.ext_editor_buf').open(...)]], { file, pchan })
+	[[return require('jaehak.core.ext_editor.parent').open(...)]], { file, pchan })
 
 -- wait to save this child neovim process until the editor is closed.
 vim.wait(2 ^ 31 - 1, function()
@@ -53,7 +53,7 @@ end, 1000)
 -- 2) sockconnect() returns channel number from child side. It is needed to send cmd from child to parent to buffer open.
 -- 3) rpcrequest() returns result of function which is sent to parent neovim.
 -- 	  so get pchan to send command from parent to child neovim
--- 4) 'ext_editor_buf's open() is executed in parent neovim. It makes buffer of file.
+-- 4) 'ext_editor.parent's open() is executed in parent neovim. It makes buffer of file.
 --    It registers autocmd 'BufWipeout' in parent neovim
 -- 5) child neovim process is hanging on until wait condition is true (ext_editor_done in child neovim)
 -- 6) when the buffer is closed, BufWipeout autocmd is executed, it makes new var 'ext_editor_done' in

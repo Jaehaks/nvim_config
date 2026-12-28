@@ -115,7 +115,7 @@ return {
 		local send_at_mention = cc.send_at_mention -- backup original version
 		---@diagnostic disable-next-line: duplicate-set-field
 		cc.send_at_mention = function(file_path, s, e, context)
-			local eb = package.loaded['jaehak.core.ext_editor_buf'] -- get external editor's bufnr
+			local eb = package.loaded['jaehak.core.ext_editor.parent'] -- get external editor's bufnr
 			local bufnr = eb and eb.bufnr
 
 			-- if external editor is not open, send the mention to claude code terminal
