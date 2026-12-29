@@ -1,37 +1,8 @@
 --- when child nvim process has rpcrequest to the parent nvim,
 --- parent nvim executes this lua file to open buffer which is given from argument by proper way
+local config = require('jaehak.core.ext_editor.config')
+
 local M = {}
-
----@class ext_editor.bufopts
----@field bo? vim.bo
----@field wo? vim.bo
----@field win? vim.api.keyset.win_config
----@field posthook? fun(bufnr: integer, winnr:integer)
-local default_opts = {
-	bo = {
-		buflisted = false, -- don't list in :ls
-		swapfile = false,  -- don't make swapfile
-	},
-	wo = {
-		-- winfixheight = true, -- for split mode
-		winbar = 'Prompt (:wq to close)'
-	},
-	win = {
-		--- floating mode
-		-- relative = 'editor',
-		-- width = 1,
-		-- height = 0.3,
-		-- border = 'none',
-
-		--- split mode
-		split = 'below', -- split window at bottom
-		win = -1, -- botright for split
-		height = 0.3,
-	},
-	posthook = nil,
-}
-
-M.config = vim.deepcopy(default_opts)
 
 --- return cell numbers for height / width about 0~
 ---@param v number ratio / cell numbers
@@ -69,10 +40,10 @@ end
 --- open file to nvim parent process
 ---@param file string absolute file path
 ---@param pchan any channel info of parent neovim
----@param cfg? ext_editor.bufopts
+---@param cfg? ext_editor.config override config which is resolved from file path
 ---@return integer buffer id
 function M.open(file, pchan, cfg)
-	cfg = vim.tbl_deep_extend('force', M.config, cfg or {})
+	cfg = vim.tbl_deep_extend('force', config.resolve(file), cfg or {})
 
 	-- prev winnr of nvim terminal which called child nvim process
 	local prev_winnr = vim.api.nvim_get_current_win()
@@ -96,7 +67,7 @@ function M.open(file, pchan, cfg)
 		vim.bo[bufnr].swapfile = cfg.bo.swapfile
 	end
 	vim.fn.bufload(bufnr)
-	M.bufnr = bufnr -- active external editor buffer (used to redirect @mention)
+	if cfg.mention then M.bufnr = bufnr end -- active external editor buffer (used to redirect @mention)
 	for k, v in pairs(cfg.bo) do -- set opts after adding buffer
 		if k ~= 'swapfile' then vim.bo[bufnr][k] = v end
 	end
@@ -127,7 +98,7 @@ function M.open(file, pchan, cfg)
 		buf = bufnr,
 		once = true,
 		callback = function()
-			M.bufnr = nil
+			if M.bufnr == bufnr then M.bufnr = nil end
 			vim.schedule(function()
 				-- set global variable 'ext_editor_done = true' to child neovim process
 				if pchan then
@@ -148,6 +119,8 @@ function M.open(file, pchan, cfg)
 	-- post hook
 	if cfg.posthook then cfg.posthook(bufnr, winnr) end
 
+	-- M.bufnr is used to send @mention as target buffer
+	-- bufnr is returned in this function but not used.
 	return bufnr
 end
 
