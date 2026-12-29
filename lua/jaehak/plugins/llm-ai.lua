@@ -38,8 +38,12 @@ local function set_claude_autocmd()
 
 		-- When Alt entered, the sequence ESC (\27) is sent directly to the Claude CLI process
 		-- Without this, scroll keymap of claude doesn't work
-		vim.keymap.set("t", "<M-j>", function() vim.api.nvim_chan_send(chan_id, "\27j") end, opts)
-		vim.keymap.set("t", "<M-k>", function() vim.api.nvim_chan_send(chan_id, "\27k") end, opts)
+		vim.keymap.set("t", "<M-j>", function() vim.api.nvim_chan_send(chan_id, "\27j") end, opts) -- scroll on prompt mode
+		vim.keymap.set("t", "<M-k>", function() vim.api.nvim_chan_send(chan_id, "\27k") end, opts) -- scroll on prompt mode
+		vim.keymap.set("t", "<C-x>", function() vim.api.nvim_chan_send(chan_id, "\24") end, opts) -- /btw window command
+		vim.keymap.set("t", "<C-t>", function() vim.api.nvim_chan_send(chan_id, "\20") end, opts) -- toggle task checklist
+		vim.keymap.set("t", "<C-j>", function() vim.api.nvim_chan_send(chan_id, "\10") end, opts) -- insert newline
+		vim.keymap.set("t", "<C-k>", function() vim.api.nvim_chan_send(chan_id, "\11") end, opts) -- delete to end of line
 	end,
 })
 
