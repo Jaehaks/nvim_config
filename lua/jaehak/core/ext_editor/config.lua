@@ -51,9 +51,21 @@ local prompt_claudecode = inherit({
 	mention = true,
 })
 
+-- claude code : show conversation, 'v' in verbose mode (ctrl+o)
+local transcript_claudecode = inherit({
+	pattern = '/cc%-transcript%-[^/]*%.txt$',
+	bo = { modifiable = false }, -- read only, edited contents are not used by claude code
+	wo = { winbar = 'Transcript (:q to close)' },
+	win = { split = 'below', win = -1, height = 0.8 },
+	posthook = function(bufnr, winnr) -- start from the latest message
+		vim.api.nvim_win_set_cursor(winnr, { vim.api.nvim_buf_line_count(bufnr), 0 })
+	end,
+})
+
 -- the first matched case is used
 local cases = {
 	prompt_claudecode,
+	transcript_claudecode,
 }
 
 local M = {}

@@ -1,11 +1,20 @@
 -- For external editor
 -- Opens a temporary file as a floating window, waits until the buffer is closed, and then terminates.
--- command : nvim --clean -l child.lua <line> <file>
+
+-- CAUTION: argument structure is different depending on the purpose
+-- command : nvim --clean -l child.lua [+<line>] <file>
+--   ex) claude code prompt (ctrl+e)         : +<line> <file>
+--       claude code transcript (ctrl+o → v) : <file>
 
 
 -- temp file path from parent program (claude , ...)
-local line = arg[1]
-local temp_file = arg[2]
+-- file is always the last argument, <line> can be omitted
+local line = #arg > 1 and arg[1] or nil
+local temp_file = arg[#arg]
+if not temp_file then
+	io.stderr:write('ext_editor Error : file path is nil\n')
+	os.exit(1)
+end
 
 -- this lua file is executed by only child nvim instance. (which has %NVIM% env vars)
 -- if nvim which called this lua file is not nested, exit
