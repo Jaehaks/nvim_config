@@ -1,11 +1,12 @@
+--- autocmd for claude code
 local function set_claude_autocmd()
-	vim.api.nvim_set_hl(0, "ClaudeMention", { fg = "#81d02a", bold = true })
-
-	local pat = [[\v(^|\s)\zs\@\S+]]  -- @path, @path#L1-10
-
 	local claude_augroup = vim.api.nvim_create_augroup('ClaudeAUGroup', {clear = true})
 
+	-------------------------------------------
 	--- highlight mentions in external editor
+	--------------------------------------------
+	vim.api.nvim_set_hl(0, "ClaudeMention", { fg = "#81d02a", bold = true })
+	local pat = [[\v(^|\s)\zs\@\S+]]  -- vim regex to match @path, @path#L1-10
 	vim.api.nvim_create_autocmd("BufWinEnter", {
 		group = claude_augroup,
 		pattern = "*claude-prompt-*.md",
