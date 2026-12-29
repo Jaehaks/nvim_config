@@ -243,6 +243,16 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 
+------------ show last response of Claude Code as markdown in external editor --------------
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	group = 'UserSettings_AUTOCMD',
+	pattern = '*claude-prompt-*.md',
+	callback = function (event)
+		require('jaehak.core.ext_editor.utils').uncomment_last_response(event.buf)
+	end
+})
+
+
 ------------ show cursorline in terminal when normal mode --------------
 local term_augroup = vim.api.nvim_create_augroup("TerminalCursorLine", { clear = true })
 vim.api.nvim_create_autocmd("TermLeave", {
