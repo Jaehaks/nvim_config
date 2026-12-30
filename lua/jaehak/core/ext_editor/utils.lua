@@ -63,6 +63,7 @@ local function highlight_transcript(bufnr)
 	-- output : result of tool execution including code change
 	---@type 'prompt'|'output'|'recap'|'table_head'|nil block which continues to next line
 	local block = nil
+	local sign_col = nil ---@type integer? column of '+' / '-' in diff
 	for i, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)) do
 		local function mark(group, s, e) -- s, e are 0-indexed byte, whole line is default
 			vim.api.nvim_buf_set_extmark(bufnr, ns_transcript, i - 1, s or 0, { end_col = e or #line, hl_group = group })
@@ -80,6 +81,7 @@ local function highlight_transcript(bufnr)
 			block = 'prompt'
 		elseif line:find('^  ⎿') then
 			block = 'output'
+			sign_col = nil
 		elseif vim.startswith(line, '※') then
 			block = 'recap'
 		end
@@ -88,7 +90,12 @@ local function highlight_transcript(bufnr)
 		if block == 'prompt' then
 			mark('ClaudePrompt')
 		elseif block == 'output' then
-			local sign = line:match('^%s+%d+ ([+-])')
+			local col, sign = line:match('^%s+%d+ ()([+-])')
+			sign_col = col or sign_col
+			-- wrapped line of diff has no line number, but the sign is at the same column
+			if not sign and sign_col and line:sub(1, sign_col - 1):find('^%s+$') then
+				sign = line:sub(sign_col, sign_col)
+			end
 			mark(sign == '+' and 'ClaudeAdded' or sign == '-' and 'ClaudeRemoved' or 'ClaudeMeta')
 		elseif vim.startswith(line, '●') then
 			local _, e = line:find('^● [%w_-]+%f[(]') -- tool call : ● Bash(...)
