@@ -27,7 +27,9 @@ local function set_claude_autocmd()
 		end,
 	})
 
+	-------------------------------------------
 	--- send keymap directly to claude terminal
+	--------------------------------------------
 	vim.api.nvim_create_autocmd("TermOpen", {
 	group = claude_augroup,
 	pattern = "*claude.EXE",
@@ -166,5 +168,11 @@ return {
 	-- 					 put 'q' to go out from scroll mode
 	-- 					 'g', 'G', 'j' 'k', 'c-d', 'c-u' is supported
 	-- 					 you can change keybindings in ~/.claude/keybindings.json
+	-- Images/files paste : it works that image / other files can be inserted by drag and drop to internal terminal
+	-- 						<C-S-v> as setting of windows terminal works but for only one file
+	-- 						use drag and drop to insert multiple files
+	-- Clipboard image paste : it works that with <M-v> in internal terminal
+	-- Clipboard text paste : <C-S-v> works
+	-- jarrodwatts/claude-image-view : use thumb nail in terminal for pasted files
 }
 }
