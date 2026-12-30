@@ -126,6 +126,9 @@ vim.keymap.set({'n'}, '<Tab>', 'za', opts) -- toggle fold using tab
 -- run script
 vim.keymap.set({'n'}, '<F5>', require('jaehak.core.utils').run, opts)
 
+-- toggle window
+vim.keymap.set({'n', 't'}, '<M-z>', require('jaehak.core.utils').toggle_maximize, opts)
+
 -- toggle indent style
 vim.keymap.set({'n', 'v'}, 'gi', ':ToggleGithubIndent<CR>', opts)
 

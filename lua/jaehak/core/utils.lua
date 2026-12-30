@@ -696,6 +696,33 @@ M.comment_lines = function(eol)
 end
 
 -- ####################################################
+-- * keymap : maximize window
+-- ####################################################
+
+--- toggle maximizing current window using new tab
+--- It works in terminal mode also, and terminal mode is kept after toggle
+M.toggle_maximize = function()
+	local is_term_mode = vim.api.nvim_get_mode().mode == "t"
+	local tabnr = vim.t.zoomed_tabnr -- tabpage id before maximize, it exists only in maximized tab
+
+	if tabnr and #vim.api.nvim_list_tabpages() > 1 then -- restore
+		vim.cmd("tabclose")
+		if vim.api.nvim_tabpage_is_valid(tabnr) then
+			vim.api.nvim_set_current_tabpage(tabnr)
+		end
+	else -- maximize
+		local cur = vim.api.nvim_get_current_tabpage()
+		vim.cmd("tab split")
+		vim.t.zoomed_tabnr = cur
+	end
+
+	-- if the buffer is terminal, start with insert mode
+	if is_term_mode and vim.bo.buftype == "terminal" then
+		vim.cmd("startinsert")
+	end
+end
+
+-- ####################################################
 -- * oldfiles
 -- ####################################################
 
