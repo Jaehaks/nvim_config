@@ -3,6 +3,7 @@ return {
 	-- BUG: it doesn't work with `app = 'webview`, you must use browser
 	-- markdown live preview. it needs deno
     "toppair/peek.nvim",
+	enabled = false,
     build = "deno task --quiet build:fast",
 	keys = {
 		{'<leader>mp', function ()
@@ -18,6 +19,29 @@ return {
 		app = 'brave',
 		filetype = {'markdown'},
 	},
+},
+{
+	"hat0uma/prelive.nvim",
+	opts = {},
+	cmd = {
+		"PreLiveGo",
+		"PreLiveReload",
+		"PreLiveStatus",
+		"PreLiveClose",
+		"PreLiveCloseAll",
+		"PreLiveLog",
+	},
+	keys = {
+		{'<leader>mp', function ()
+			-- there is no public is_open() API, `_server` is nil when the server is not running
+			local prelive = require('prelive')
+			if prelive._server then
+				prelive.close()           -- same as :PreLiveCloseAll
+			else
+				prelive.preview_buffer(0) -- same as :PreLiveGo
+			end
+		end, desc = '[markdown] toggle browser preview'},
+	}
 },
 -- 'datsfilipe/md-previewer' : how to use this?
 -- 'iamcco/markdown-preview.nvim' : it doesn't work anymore
