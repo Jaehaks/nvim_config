@@ -253,6 +253,16 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 })
 
 
+------------ setup transcript in external editor (highlight, move between prompt) in Claude Code --------------
+vim.api.nvim_create_autocmd("BufReadPost", {
+	group = 'UserSettings_AUTOCMD',
+	pattern = '*cc-transcript-*.txt',
+	callback = function (event)
+		require('jaehak.core.ext_editor.utils').setup_transcript(event.buf)
+	end
+})
+
+
 ------------ show cursorline in terminal when normal mode --------------
 local term_augroup = vim.api.nvim_create_augroup("TerminalCursorLine", { clear = true })
 vim.api.nvim_create_autocmd("TermLeave", {
