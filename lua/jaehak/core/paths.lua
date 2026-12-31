@@ -23,11 +23,11 @@ M.nvim = {
 }
 
 local check_matlab_dir = function ()
-	local path_userprofile = vim.fs.normalize(vim.env.USERPROFILE or '')
+	local path_installed = vim.fs.normalize(vim.env.XDG_CONFIG_HOME or '') .. '/installed'
 	local candidate = {
 		'C:/Program Files/MATLAB/R2024b/bin',
 		'C:/Program Files/MATLAB/R2024a/bin',
-		path_userprofile .. '/installed/MATLAB/R2026a/bin',
+		path_installed .. '/MATLAB/R2026b/bin',
 	}
 
 	for _, value in pairs(candidate) do
